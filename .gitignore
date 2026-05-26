@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual envs
+.venv/
+venv/
+env/
+
+# Data files (large datasets — keep local)
+*.json
+*.jsonl
+*.csv
+*.parquet
+*.arrow
+!**/examples/**/*.json
+!**/config/**/*.json
+!**/servers_config*.json
+!package.json
+!tsconfig.json
+
+# Archives / binaries
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.pkl
+*.pt
+*.bin
+*.safetensors
+*.ckpt
+
+# Logs & outputs
+*.log
+*.out
+logs/
+output/
+outputs/
+runs/
+wandb/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

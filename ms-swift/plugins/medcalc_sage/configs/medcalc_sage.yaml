@@ -1,0 +1,41 @@
+# Default knobs for the medcalc_sage plugin.
+#
+# This file is documentation: the plugin reads its config from environment
+# variables (see medcalc_sage_config.py). Use this as a checklist of every
+# tunable + its default. The launch shell scripts source these as exports.
+
+mcp:
+  # Path to MCP servers_config.json. Contains stdio launch commands for
+  # google_search, postgres_executor, python_executor.
+  config_path: plugins/medcalc_sage/configs/servers_config.json   # MEDCALC_SAGE_MCP_CONFIG
+  medmcp_root: ${PROJ_ROOT}/medmcp/codes  # MEDCALC_SAGE_MEDMCP_ROOT
+
+concurrency:
+  pg: 64        # MEDCALC_SAGE_PG_CONCURRENCY     - max parallel postgres MCP calls
+  google: 16    # MEDCALC_SAGE_GOOGLE_CONCURRENCY - max parallel google MCP calls
+  judge: 32     # MEDCALC_SAGE_JUDGE_CONCURRENCY  - max parallel deepseek judge calls
+
+timeouts:
+  tool_s: 60.0    # MEDCALC_SAGE_TOOL_TIMEOUT - per-MCP-call ceiling
+  python_s: 30.0  # MEDCALC_SAGE_PY_TIMEOUT   - per python_executor call ceiling
+
+rollout:
+  max_turns_per_phase: 12   # MEDCALC_SAGE_MAX_TURNS - ReAct steps per phase
+  obs_truncate_chars: 4096  # MEDCALC_SAGE_OBS_TRUNCATE - char cap on tool observations
+
+judge:
+  url: <MODEL_BASE_URL>   # MEDCALC_SAGE_JUDGE_URL
+  model: deepseek-v3-ep            # MEDCALC_SAGE_JUDGE_MODEL
+  api_key: ""                      # MEDCALC_SAGE_JUDGE_API_KEY (often unused for internal endpoints)
+  cache_size: 2048                 # MEDCALC_SAGE_JUDGE_CACHE - LRU entries shared across step
+
+reward:
+  threshold: 0.8        # MEDCALC_SAGE_THRESHOLD - succ-cutoff for SAGE bonus gating
+  bonus: 1.0            # MEDCALC_SAGE_BONUS     - bonus added when gated
+  weight_calc_value: 0.4      # MEDCALC_SAGE_W_CALC_VAL
+  weight_calc_selection: 0.3  # MEDCALC_SAGE_W_CALC_SEL
+  weight_sql: 0.2             # MEDCALC_SAGE_W_SQL
+  weight_process: 0.1         # MEDCALC_SAGE_W_PROCESS
+
+logging:
+  log_dir: ${OUTPUT_DIR}/sage_rollouts   # MEDCALC_SAGE_LOG_DIR
