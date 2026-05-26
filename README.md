@@ -15,7 +15,7 @@ is, to our knowledge, the first **skill self-evolution RL framework** for
 clinical-quantification agents. It is instantiated on multi-step
 medical-calculator workflows over a PostgreSQL EHR.
 
-[![teaser figure](figures/teaser.pdf)](figures/teaser.pdf)
+![teaser figure](figures/teaser.png)
 
 > **Figure 1 — Consolidating repeated agentic pipelines into a reusable skill ecosystem.**
 > *(a)* Without skills, the agent re-derives the same procedure for every
@@ -25,7 +25,7 @@ medical-calculator workflows over a PostgreSQL EHR.
 > and invokes the skill via `bash`, and self-evolves the skill on the fly when
 > execution fails. *(c)* The resulting library is shareable across
 > off-the-shelf LLMs, forming a scalable skill ecosystem.
-> *Click the image above to view the full PDF.*
+> See [`figures/teaser.pdf`](figures/teaser.pdf) for the vector original.
 
 The agent maintains a persistent **skill library** $\mathcal{M}$ (each skill is
 a directory containing `SKILL.md` + `scripts/main.py`) and improves the library
@@ -40,7 +40,7 @@ GRPO advantages are computed over groups of such pairs; an Author / Reuser bonus
 ties phase-0 credit to phase-1 reuse, forcing transferable skills rather than
 task-specific overfitting.
 
-[![method figure](figures/method.pdf)](figures/method.pdf)
+![method figure](figures/method.png)
 
 > **Figure 2 — Overview of SCALE.**
 > *(a) Data construction.* From MIMIC-IV we extract multi-calculator workflows,
@@ -61,7 +61,7 @@ task-specific overfitting.
 > Author bonus $\beta\cdot\min(q^0, q^1)\cdot\mathbb{1}[\text{reuse}]$ forces
 > transferable skills, the Reuser bonus $\beta\cdot q^1\cdot\mathbb{1}[\text{reuse}]$
 > rewards phase 1 for invoking the library.
-> *Click the image above to view the full PDF.*
+> See [`figures/method.pdf`](figures/method.pdf) for the vector original.
 
 ### Headline results (MedMCP-Calc+, 838 EHR-grounded subtasks)
 
