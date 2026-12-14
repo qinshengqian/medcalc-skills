@@ -1,10 +1,7 @@
 # SCALE: From Skill Creation to a Scalable Skill Ecosystem for Code-Based Clinical Quantification
 
-> **Anonymous code release for double-blind review.** Authors, affiliations, and
-> internal infrastructure paths have been removed. The repository is intended
-> for inspection of methods and reproducibility; absolute paths in scripts have
-> been replaced by placeholders / environment variables and must be set by the
-> reader before execution.
+> **Accepted to AAAI 2027 (Main Technical Track).**
+> Official code, MedMCP-Calc+ benchmark, and skill library release for *SCALE: From Skill Creation to a Scalable Skill Ecosystem for Code-Based Clinical Quantification*.
 
 ---
 
@@ -79,17 +76,10 @@ multi-subtask skill-accumulation analysis.
 
 ## Model weights
 
-We release the trained SCALE checkpoints on Hugging Face:
-
 | Model | Stage | Link |
 |---|---|---|
-| SCALE-Qwen3.5-9B | SFT + SCALE RL | <https://huggingface.co> *(placeholder)* |
-| SCALE-Qwen3.5-27B | SFT + SCALE RL | <https://huggingface.co> *(placeholder)* |
-
-> ⚠️ **Note.** During double-blind review the links above point to the Hugging
-> Face homepage and serve as placeholders only. The actual repositories (and
-> their permanent IDs) will be made public upon paper acceptance to preserve
-> author anonymity.
+| SCALE-Qwen3.5-9B | SFT + SCALE RL | Coming soon |
+| SCALE-Qwen3.5-27B | SFT + SCALE RL | Coming soon |
 
 ---
 
@@ -268,7 +258,7 @@ isolation) is in `ms-swift/plugins/medcalc_sage/`.
 
 Project-specific files (`medcalc/`, `skills/`, `ms-swift/plugins/medcalc_sage/`,
 `ms-swift/scripts/medcalc_sage/`, `data/`) are released under the **Apache
-License 2.0** for review purposes.
+License 2.0**.
 
 Upstream `ms-swift/` code is © its original authors and retains its original
 Apache-2.0 license; see `ms-swift/LICENSE` for details.
@@ -277,3 +267,18 @@ The benchmark draws from MIMIC-IV, which is governed by the PhysioNet
 Credentialed Health Data License. We do not redistribute MIMIC-IV; only the
 derived scenario metadata and synthetic patient records appear in
 `data/bench_scenarios.jsonl.gz`.
+
+---
+
+## Citation
+
+If you find this work useful, please cite:
+
+```bibtex
+@inproceedings{qin2027scale,
+  title={SCALE: From Skill Creation to a Scalable Skill Ecosystem for Code-Based Clinical Quantification},
+  author={Qin, Shengqian and Mu, Linjie and Zhu, Yakun and Zhang, Shaoting and Zhang, Xiaofan},
+  booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
+  year={2027}
+}
+```
