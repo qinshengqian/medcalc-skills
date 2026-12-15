@@ -2,14 +2,7 @@
 """
 Ray orchestrator for medcalc_sage GRPO 27B across 4 workers.
 
-Layout (4 nodes x 8 H20):
-  rollout-0  <NODE_IP>   8 GPU  (vLLM server, TP=2 DP=4)
-  rollout-1  <NODE_IP>  8 GPU  (vLLM server, TP=2 DP=4)
-  train-0    <NODE_IP>  8 GPU  (torchrun NODE_RANK=0, master)
-  train-1    <NODE_IP>  8 GPU  (torchrun NODE_RANK=1)
-
 Trainer reaches both rollout servers via list-typed --vllm_server_host/--vllm_server_port.
-All four workers run inside `ms-swift` conda env at /root/anaconda3/envs/ms-swift.
 """
 import os, shlex, signal, subprocess, sys, time, urllib.request
 from typing import Dict, List, Optional
