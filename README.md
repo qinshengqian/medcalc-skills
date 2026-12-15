@@ -74,15 +74,6 @@ multi-subtask skill-accumulation analysis.
 
 ---
 
-## Model weights
-
-| Model | Stage | Link |
-|---|---|---|
-| SCALE-Qwen3.5-9B | SFT + SCALE RL | Coming soon |
-| SCALE-Qwen3.5-27B | SFT + SCALE RL | Coming soon |
-
----
-
 ## Repository layout
 
 ```
