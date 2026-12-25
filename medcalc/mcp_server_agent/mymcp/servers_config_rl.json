@@ -1,0 +1,54 @@
+{
+    "google_search": {
+      "command": "python",
+      "args": ["-m", "mymcp.servers.google_search", "--transport", "stdio"],
+      "env": {
+        "GOOGLE_API_URL": "https://google.serper.dev/search",
+        "GOOGLE_API_KEY": "<GOOGLE_SERPER_API_KEY>",
+        "PYTHONPATH": "${PROJ_ROOT}/medcalc/mcp_server_agent"
+      }
+    },
+    "postgres_executor": {
+      "command": "python",
+      "args": ["-m", "mymcp.servers.postgres_executor", "--transport", "stdio"],
+      "env": {
+        "DB_DSN": "postgresql://<DB_USER>:<DB_PASSWORD>@127.0.0.1:5432/<DB_NAME>",
+        "POSTGRES_TIMEOUT": "30",
+        "DB_SCHEMA": "public",
+        "PYTHONPATH": "${PROJ_ROOT}/medcalc/mcp_server_agent"
+      }
+    },
+    "python_executor": {
+      "command": "python",
+      "args": ["-m", "mymcp.servers.python_executor", "--transport", "stdio"],
+      "env": {
+        "PYTHON_TIMEOUT": "30",
+        "PYTHONPATH": "${PROJ_ROOT}/medcalc/mcp_server_agent"
+      }
+    },
+    "skill_search": {
+      "command": "python",
+      "args": ["-m", "mymcp.servers.skill_search", "--transport", "stdio"],
+      "env": {
+        "SKILLS_ROOT_PATH": "${PROJ_ROOT}/skills_rl",
+        "PYTHONPATH": "${PROJ_ROOT}/medcalc/mcp_server_agent"
+      }
+    },
+    "file_manager": {
+      "command": "python",
+      "args": ["-m", "mymcp.servers.file_manager", "--transport", "stdio"],
+      "env": {
+        "SKILLS_ROOT_PATH": "${PROJ_ROOT}/skills_rl",
+        "PYTHONPATH": "${PROJ_ROOT}/medcalc/mcp_server_agent"
+      }
+    },
+    "bash": {
+      "command": "python",
+      "args": ["-m", "mymcp.servers.bash", "--transport", "stdio"],
+      "env": {
+        "SKILLS_ROOT_PATH": "${PROJ_ROOT}/skills_rl",
+        "PYTHONPATH": "${PROJ_ROOT}/medcalc/mcp_server_agent",
+        "MCP_CONFIG_PATH": "${PROJ_ROOT}/medcalc/mcp_server_agent/mymcp/servers_config_rl.json"
+      }
+    }
+}
